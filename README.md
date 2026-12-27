@@ -12,6 +12,8 @@ Two small photo puzzles a day. Nobody is in the photos, but the table remembers 
 
 Mondays are gentle. Sundays are not. New photos come at midnight, the same for everyone, and older days stay open. Every table you solve leaves one small thing on your own table. Everything is kept in your browser: no account, no server, no tracking.
 
+There are thirty days of puzzles so far. After that they start again from the first week.
+
 ## The puzzles are fair
 
 - Anything that happened unseen between two photos is said on the page.
@@ -28,7 +30,7 @@ python -m http.server
 node --test test/core.test.js
 ```
 
-The page works from `days.js` and `photos/`. Both are written by `tools/build.py` from the texts in `tools/content.py` and the finished renders, which are not in this repository. Careful, `days.js` and `tools/content.py` hold the answers.
+The page works from `days.js` and `photos/`. Both are written by `tools/build.py` from the texts in `tools/content.py` and the finished renders, which are not in this repository. Careful, `days.js` and `tools/content.py` hold the answers. After changing only `app.js`, `core.js` or `style.css`, run `python tools/stamp.py`, so that browsers fetch the new files.
 
 The photos are made in Blender, with free models and surfaces from [Poly Haven](https://polyhaven.com). The fonts are Schibsted Grotesk and Reenie Beanie. Licences are in [licenses.txt](licenses.txt).
 

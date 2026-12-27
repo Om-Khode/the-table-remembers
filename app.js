@@ -8,19 +8,21 @@ const url = name => `photos/${name}.webp`;
 
 // ---------- what the browser remembers ----------
 let save = { seen: false, days: {} };
+const mark = d => `${d.lamp.name}, ${d.table.name}`;   // which puzzles a saved day belongs to: days can get new ones before they are due
 function load() {
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.days && typeof s.days === "object") save = { seen: !!s.seen, days: s.days }; } catch {}
+  for (const [k, r] of Object.entries(save.days)) if (r && typeof r === "object" && !r.of && k >= 1 && k <= 7) r.of = mark(DAYS[k - 1]);   // saved in the first week, before there were marks
 }
 function store() { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch {} }
 const isPin = p => Array.isArray(p) && p.length === 2 && p.every(v => v >= 0 && v <= 1);
 function usable(r, d) {
   const L = r && r.lamp, T = r && r.table, m = d.table.photos.length, lamps = d.lamp.lamps.length;
-  return !!(L && T && Array.isArray(L.pins) && L.pins.length <= lamps && L.pins.every(isPin) && (!L.off || (L.off.length === lamps && L.pins.length === lamps))
+  return !!(L && T && r.of === mark(d) && Array.isArray(L.pins) && L.pins.length <= lamps && L.pins.every(isPin) && (!L.off || (L.off.length === lamps && L.pins.length === lamps))
     && Core.isOrder(T.order, m) && Array.isArray(T.checks) && T.checks.length <= 3 && T.checks.every(c => Array.isArray(c) && c.length === m) && (T.over || T.checks.length < 3));
 }
 function record(k, d) {
   return usable(save.days[k], d) ? save.days[k]
-    : save.days[k] = { on: 0, lamp: { pins: [], off: null, secs: 0 }, table: { order: [...d.table.start], checks: [], clues: 0, secs: 0, over: false, won: false } };
+    : save.days[k] = { of: mark(d), on: 0, lamp: { pins: [], off: null, secs: 0 }, table: { order: [...d.table.start], checks: [], clues: 0, secs: 0, over: false, won: false } };
 }
 function touch() { R.on ||= today(); store(); }
 
@@ -218,11 +220,11 @@ addEventListener("keydown", e => {
 
 // ---------- my table and the film of all days ----------
 function things() {
-  const total = DAYS.length, cols = Math.round(Math.sqrt(total * 1.6)), rows = Math.ceil(total / cols), wild = (k, s) => (Math.sin(k * 127.1 + s * 311.7) * 43758.5453 % 1 + 1) % 1; let h = "", solved = 0, played = 0;
+  const total = DAYS.length; let h = "", solved = 0, played = 0;
   for (let k = 1; k <= total; k++) {
     const d = DAYS[k - 1], r = save.days[k]; if (!usable(r, d) || !r.table.over) continue; played++; if (r.table.won) solved++;
-    const [b, line] = leaves(d, r), slot = k * 11 % (cols * rows), x = (slot % cols + .5 + (wild(k, 1) - .5) * .62) / cols * 92 + 4, y = (Math.floor(slot / cols) + .5 + (wild(k, 2) - .5) * .58) / rows * 86 + 7;
-    h += `<button class="${k === fresh ? "new" : ""}" data-n="${k}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--w:${(BITS[b] / .56 * 100).toFixed(1)};--turn:${((wild(k, 3) - .5) * 36).toFixed(0)}deg" aria-label="${line} Open day ${k}." title="Day ${k}, ${d.table.name}">${pic(b)}</button>`;
+    const [b, line] = leaves(d, r), [x, y, turn] = PLACES[k - 1];
+    h += `<button class="${k === fresh ? "new" : ""}" data-n="${k}" style="left:${x}%;top:${y}%;--w:${(BITS[b] / .56 * 100).toFixed(1)};--turn:${turn}deg" aria-label="${line} Open day ${k}." title="Day ${k}, ${d.table.name}">${pic(b)}</button>`;
   }
   $("things").innerHTML = h; fresh = 0; $("count").textContent = !played ? "Still empty. Every table you solve leaves something behind here." : `${solved} ${solved === 1 ? "table" : "tables"} solved. Tap a thing to see the day it came from.`;
 }

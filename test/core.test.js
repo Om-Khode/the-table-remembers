@@ -56,3 +56,12 @@ test("every day has its photos, a shuffle without a gift, and two clues", () => 
     is.ok(fs.existsSync(path.join(__dirname, `../photos/small/${t.photos[t.start[0]]}.webp`))); for (const p of t.photos) { is.ok(!seen.has(p)); seen.add(p); }
   }
 });
+test("a month of days, and from day 8 on no lamp photo comes twice", () => {
+  is.ok(DAYS.length >= 30); const lamps = DAYS.slice(6).map(d => d.lamp.photos[0]); is.equal(new Set(lamps).size, lamps.length);
+  is.equal(new Set(DAYS.map(d => d.table.name)).size, DAYS.length); is.equal(new Set(DAYS.map(d => d.table.keep[0])).size, DAYS.length);
+  DAYS.forEach((d, i) => is.equal(d.lamp.lamps.length, i % 7 === 6 ? 2 : 1));   // two lamps on Sundays only
+});
+test("the page asks for the files as they are now (if not: python tools/stamp.py)", () => {
+  const { readFileSync } = require("node:fs"), { createHash } = require("node:crypto"), { join } = require("node:path"), at = f => join(__dirname, "..", f), page = readFileSync(at("index.html"), "utf8");
+  for (const f of ["style.css", "days.js", "core.js", "app.js"]) is.ok(page.includes(`"${f}?v=${createHash("sha1").update(readFileSync(at(f), "latin1").replaceAll("\r\n", "\n"), "latin1").digest("hex").slice(0, 8)}"`), f);
+});
