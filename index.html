@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Table Remembers</title>
+<meta name="description" content="Two small photo puzzles a day. Find where the missing lamp stood, then put six photos of one table in the order they were taken.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Table Remembers">
+<meta property="og:description" content="Two small photo puzzles a day. Find the missing lamp, then put the evening back in order.">
+<meta property="og:url" content="https://om-khode.github.io/the-table-remembers/">
+<meta property="og:image" content="https://om-khode.github.io/the-table-remembers/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#20262e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='2' fill='%23f6f6f3'/%3E%3Crect x='6' y='6' width='20' height='15' fill='%2315181a'/%3E%3Cpath d='M13 10.5l6 6M19 10.5l-6 6' stroke='%23e0402c' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="desk" aria-hidden="true"><i class="night"></i><i class="glow"></i></div>
+<div class="page" id="page">
+  <header>
+    <div class="who"><button class="name" id="home">The Table Remembers</button><p class="day"><span id="day"></span><button id="toToday" hidden><span class="full">Go to today</span><span class="short">Today</span></button></p></div>
+    <nav><button id="openDays">My table</button><button id="openHelp"><span class="full">How to play</span><span class="short">Help</span></button></nav>
+  </header>
+  <div class="tabs"><button id="tabLamp">Find the Lamp</button><button id="tabTable">Six Moments</button></div>
+  <div class="view">
+    <div class="frame" id="frame"><img id="under" alt=""><img class="top" id="top" alt=""><svg class="mark" id="mark" viewBox="0 0 1000 750" aria-hidden="true"></svg></div><div class="loupe" id="loupe" hidden></div>
+    <p class="edge" id="edge"></p>
+  </div>
+  <aside>
+    <h1 id="title"></h1>
+    <p id="text"></p>
+    <div class="slips" id="hint" hidden></div>
+    <p class="said" id="said" role="status"></p>
+    <section class="result" id="result" hidden></section>
+    <div class="row"><button class="go" id="go"></button><button class="slip" id="second" hidden></button><div class="tries" id="tries" hidden></div></div>
+  </aside>
+  <ol class="strip" id="strip"></ol>
+</div>
+
+<dialog id="help" class="paper" aria-labelledby="helpTitle">
+  <h2 id="helpTitle">Every table remembers what happened on it</h2>
+  <p>Two small photo puzzles a day.</p>
+  <div class="how">
+    <svg viewBox="0 0 120 90" aria-hidden="true"><path class="shade" d="M66 58L112 78L104 84L58 62Z"/><path class="thing" d="M54 60C50 50 55 46 58 40C60 34 57 30 58 24L68 24C69 30 66 34 68 40C71 46 76 50 72 60Z"/><path class="ray" d="M108 81L14 34"/><path class="ex" d="M7 26L21 42M22 27L6 41"/></svg>
+    <div><h3>Find the Lamp</h3><p>The lamp has been taken out of the photo, but its light is still there. Follow the shadows back and tap the spot where it stood. You get one guess.</p></div>
+    <svg viewBox="0 0 120 90" aria-hidden="true"><g class="mini"><path d="M4 18H38V66H4ZM43 16H77V64H43ZM82 19H116V67H82Z"/></g><path class="wax" d="M17 26H25V54H17ZM56 36H64V52H56ZM95 48H103V55H95Z"/><path class="fire" d="M21 25C18 21 20 19 21 16C22 19 24 21 21 25ZM60 35C57 31 59 29 60 26C61 29 63 31 60 35ZM99 47C96 43 98 41 99 38C100 41 102 43 99 47Z"/><g class="nr"><text x="21" y="82">1</text><text x="60" y="80">2</text><text x="99" y="83">3</text></g></svg>
+    <div><h3>Six Moments</h3><p>Photos of one table, shuffled. Look at what burned, spilled, moved or got eaten, then drag them into the order they were taken. You get three tries and two clues.</p></div>
+  </div>
+  <p>Mondays are gentle. Sundays are not. Every table you solve leaves something behind on yours.</p>
+  <button class="go" data-close>Start</button>
+</dialog>
+
+<dialog id="days" aria-labelledby="daysTitle">
+  <div class="top-row"><h2 id="daysTitle">My table</h2><button class="soft" data-close>Close</button></div>
+  <div class="things" id="things"></div>
+  <p class="count" id="count"></p>
+  <h3>All days so far</h3>
+  <div id="sheet"></div>
+</dialog>
+
+<noscript><p class="broken">This game needs JavaScript.</p></noscript>
+<script src="core.js"></script>
+<script src="days.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
